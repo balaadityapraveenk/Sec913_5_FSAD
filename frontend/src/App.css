@@ -1,0 +1,193 @@
+.app {
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.app .container {
+    width: 420px;
+    max-width: 90%;
+    padding: 40px;
+    border-radius: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.app .container-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.app .container-header label {
+    color: var(--text-main);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.app .container-header img {
+    height: 35px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.app .container-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.app .container-content label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    margin-top: 12px;
+}
+
+.app .container-content .input-group {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.app .container-content .input-group img {
+    height: 18px;
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.app .container-content input, 
+.app .container-content select {
+    width: 100%;
+    height: 48px;
+    border: 1px solid var(--border-main);
+    border-radius: 12px;
+    background: #f9fafb;
+    padding-left: 42px;
+    padding-right: 15px;
+    font-size: 14px;
+    color: var(--text-main);
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.app .container-content select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.app .container-content input:focus,
+.app .container-content select:focus {
+    background: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    outline: none;
+}
+
+.app .container-content input:focus + img,
+.app .container-content select:focus + img {
+    opacity: 1;
+}
+
+.app .container-content input.error,
+.app .container-content select.error {
+    border-color: var(--error-text);
+    background: var(--error-bg);
+}
+
+.app .container-content p {
+    text-align: right;
+    margin-top: 4px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.app .container-content p span {
+    color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.app .container-content p span:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+.app .container-content button {
+    height: 48px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.app .container-content button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+}
+
+.app .container-content button:active {
+    transform: translateY(0);
+}
+
+.app .container-content > label:last-of-type {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.app .container-content > label:last-of-type span {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.app .container-content > label:last-of-type:hover span {
+    text-decoration: underline;
+}
+
+.app .container-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--text-muted);
+    opacity: 0.8;
+}

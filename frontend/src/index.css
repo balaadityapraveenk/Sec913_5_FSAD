@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+
+  /* COLORS */
+  --primary-color: #4f46e5;
+  --secondary-color: #8b5cf6;
+  --accent-color: #6366f1;
+
+  --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+  --secondary-gradient: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+  --success-gradient: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --danger-gradient: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+
+  /* TEXT */
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #ffffff;
+
+  /* BACKGROUND */
+  --bg-main: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-sidebar: rgba(255, 255, 255, 0.85);
+
+  /* BORDERS */
+  --border-main: rgba(226, 232, 240, 0.8);
+  --border-light: rgba(241, 245, 249, 0.8);
+
+  /* SHADOWS */
+  --shadow-sm: 0 2px 4px rgba(148, 163, 184, 0.05);
+  --shadow-md: 0 8px 16px rgba(148, 163, 184, 0.1);
+  --shadow-lg: 0 15px 35px rgba(148, 163, 184, 0.15), 0 5px 15px rgba(0,0,0,0.05);
+  --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.07);
+
+  --error-bg: #fef2f2;
+  --error-text: #ef4444;
+}
+
+html,
+body,
+#root {
+
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+
+  font-family:
+    'Outfit',
+    sans-serif;
+
+  background: var(--bg-main);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,0.04) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,0.04) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,0.04) 0, transparent 50%);
+  background-attachment: fixed;
+
+  color: var(--text-main);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+}
+
+:focus {
+  outline: none;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(108,99,255,0.35);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(108,99,255,0.55);
+}
+
+/* GLASS CARD */
+
+.glass-card {
+
+  background: rgba(255, 255, 255, 0.7);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow: var(--shadow-glass);
+
+  border-radius: 24px;
+}
+
+/* BUTTON TRANSITION */
+
+button {
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* LOADING */
+
+.progress {
+
+  position: fixed;
+
+  width: 100%;
+  height: 100%;
+
+  left: 0;
+  top: 0;
+
+  z-index: 9999;
+
+  background:
+    url("/loading.gif")
+    no-repeat center center
+    rgba(255,255,255,0.55);
+
+  backdrop-filter: blur(10px);
+
+  background-size: 60px;
+}

@@ -1,0 +1,410 @@
+/* ─── ROOT / LAYOUT ─────────────────────────────────────────────────────────── */
+
+.roles-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ─── SECTION CARD ──────────────────────────────────────────────────────────── */
+
+.section-box {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-glass);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(148, 163, 184, 0.2);
+}
+
+/* ─── LEGEND / TITLES ───────────────────────────────────────────────────────── */
+
+.section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    background: rgba(37, 99, 235, 0.05);
+    padding: 4px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(37, 99, 235, 0.1);
+    margin-bottom: 22px;
+}
+
+.list-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 14px 0;
+}
+
+/* ─── FORM ROW ──────────────────────────────────────────────────────────────── */
+
+.section-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* ─── LABEL ─────────────────────────────────────────────────────────────────── */
+
+.input-label {
+    min-width: 52px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ─── INPUT ─────────────────────────────────────────────────────────────────── */
+
+.text-input {
+    flex: 1;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 14px;
+    color: var(--text-main);
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    min-width: 140px;
+}
+
+.text-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.text-input:focus {
+    background: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+    transform: translateY(-1px);
+}
+
+/* ─── PRIMARY BUTTON ────────────────────────────────────────────────────────── */
+
+.action-btn {
+    height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary-gradient);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.10);
+    box-shadow: var(--shadow-md);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+    filter: brightness(0.96);
+}
+
+/* ─── ROLES LIST ────────────────────────────────────────────────────────────── */
+
+.roles-crud-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ─── ROLE CARD ─────────────────────────────────────────────────────────────── */
+
+.role-crud-item {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    padding: 13px 18px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-sm);
+}
+
+.role-crud-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--primary-color);
+    transform: translateX(6px) scale(1.01);
+    box-shadow: var(--shadow-md);
+}
+
+/* ─── ROLE DISPLAY ROW ──────────────────────────────────────────────────────── */
+
+.role-display-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* ─── ROLE TEXT ─────────────────────────────────────────────────────────────── */
+
+.role-name-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.role-name-text strong {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-color);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+/* ─── ROLE BUTTON GROUP ─────────────────────────────────────────────────────── */
+
+.role-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* ─── SMALL BUTTONS ─────────────────────────────────────────────────────────── */
+
+.small-btn {
+    height: 34px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    background: var(--primary-gradient);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.small-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.10);
+    box-shadow: var(--shadow-md);
+}
+
+/* ─── DELETE BUTTON ─────────────────────────────────────────────────────────── */
+
+.delete-btn {
+    background: #ef4444;
+    box-shadow: var(--shadow-sm);
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+    box-shadow: var(--shadow-md);
+}
+
+/* ─── CANCEL BUTTON ─────────────────────────────────────────────────────────── */
+
+.cancel-btn {
+    background: rgba(100, 116, 139, 0.12) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid rgba(100, 116, 139, 0.20) !important;
+    box-shadow: none !important;
+}
+
+.cancel-btn:hover {
+    background: rgba(100, 116, 139, 0.20) !important;
+    color: var(--text-main) !important;
+}
+
+/* ─── EDIT FORM ─────────────────────────────────────────────────────────────── */
+
+.role-edit-form {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ─── DROPDOWN ──────────────────────────────────────────────────────────────── */
+
+.role-dropdown {
+    flex: 1;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 12px;
+    padding: 0 36px 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-main);
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232563eb' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.role-dropdown:focus {
+    border-color: var(--primary-color);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+    transform: translateY(-1px);
+}
+
+.role-dropdown option {
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* ─── MAP SECTION LAYOUT ────────────────────────────────────────────────────── */
+
+.map-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+}
+
+.map-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.map-label {
+    white-space: nowrap;
+}
+
+.map-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.map-add-btn {
+    align-self: flex-start;
+}
+
+/* ─── CHECKBOXES ────────────────────────────────────────────────────────────── */
+
+.menu-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.checkbox-item:hover {
+    color: var(--primary-color);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ─── DISPLAY LIST WRAPPER ──────────────────────────────────────────────────── */
+
+.display-list {
+    margin-top: 4px;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+
+    .roles-container {
+        padding: 4px 2px;
+        gap: 18px;
+    }
+
+    .section-box {
+        padding: 20px 18px;
+    }
+
+    .section-content,
+    .role-display-row,
+    .role-edit-form,
+    .map-left {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-btn,
+    .small-btn {
+        width: 100%;
+    }
+
+    .role-actions {
+        width: 100%;
+    }
+
+    .role-name-text {
+        font-size: 13px;
+    }
+
+    .map-add-btn {
+        align-self: stretch;
+    }
+}
